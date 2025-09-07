@@ -1,0 +1,51 @@
+import re
+import tkinter as tk
+from tkinter import messagebox
+
+def check_password_strength(password: str) -> str:
+    """
+    تقييم قوة الباسورد
+    """
+    length_error = len(password) < 8
+    digit_error = re.search(r"\d", password) is None
+    uppercase_error = re.search(r"[A-Z]", password) is None
+    lowercase_error = re.search(r"[a-z]", password) is None
+    symbol_error = re.search(r"[!@#$%^&*(),.?\":{}|<>]", password) is None
+
+    errors = [length_error, digit_error, uppercase_error, lowercase_error, symbol_error]
+    score = errors.count(False)
+
+    if score == 5:
+        return "💪 Strong"
+    elif score >= 3:
+        return "😐 Medium"
+    else:
+        return "⚠️ Weak"
+
+def evaluate_password():
+    password = entry.get()
+    if not password:
+        messagebox.showwarning("Warning", "Please enter a password")
+        return
+    strength = check_password_strength(password)
+    result_label.config(text=f"Password strength: {strength}")
+
+# واجهة
+root = tk.Tk()
+root.title("Password Strength Checker")
+root.geometry("400x200")
+root.resizable(False, False)
+
+title_label = tk.Label(root, text="🔑 Password Strength Checker", font=("Arial", 14, "bold"))
+title_label.pack(pady=10)
+
+entry = tk.Entry(root, show="*", width=30, font=("Arial", 12))
+entry.pack(pady=5)
+
+check_button = tk.Button(root, text="Check Strength", command=evaluate_password, font=("Arial", 12))
+check_button.pack(pady=5)
+
+result_label = tk.Label(root, text="", font=("Arial", 12))
+result_label.pack(pady=10)
+
+root.mainloop()
